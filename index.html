@@ -12,75 +12,99 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0a0a0f;--surface:#13131c;--surface2:#1c1c2a;--border:#2a2a3d;
-  --accent:#6c63ff;--accent2:#00d4aa;--text:#f0f0f8;--muted:#7070a0;--tw:#4fc3f7;
-}
+:root{--bg:#0a0a0f;--surface:#13131c;--surface2:#1c1c2a;--border:#2a2a3d;--accent:#6c63ff;--accent2:#00d4aa;--text:#f0f0f8;--muted:#7070a0;--tw:#4fc3f7;}
 html{height:100%;background:var(--bg)}
 body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:0 0 env(safe-area-inset-bottom);overflow-x:hidden;}
 body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 20% 10%,rgba(108,99,255,.12) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 80% 80%,rgba(0,212,170,.08) 0%,transparent 60%);pointer-events:none;z-index:0;}
-.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 20px 40px}
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 20px 48px}
 .header{padding:44px 0 20px;text-align:center}
 .header-icon{font-size:38px;display:block;margin-bottom:10px}
-.header h1{font-size:26px;font-weight:700;letter-spacing:-1px;color:var(--text)}
+.header h1{font-size:26px;font-weight:700;letter-spacing:-1px}
 .header p{font-size:13px;color:var(--muted);margin-top:4px;font-weight:300}
-.mode-toggle{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:4px;margin-bottom:20px;gap:4px;}
-.mode-btn{flex:1;padding:10px;border:none;border-radius:10px;font-family:'Sora',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;color:var(--muted);background:transparent;}
+/* tabs */
+.tab-bar{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:4px;margin-bottom:20px;gap:4px;}
+.tab-btn{flex:1;padding:9px 4px;border:none;border-radius:10px;font-family:'Sora',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;color:var(--muted);background:transparent;white-space:nowrap;}
+.tab-btn.active{background:var(--accent);color:#fff;}
+/* mode toggle inside converter */
+.mode-toggle{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:3px;margin-bottom:16px;gap:3px;}
+.mode-btn{flex:1;padding:8px;border:none;border-radius:9px;font-family:'Sora',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;color:var(--muted);background:transparent;}
 .mode-btn.active{background:var(--accent);color:#fff;}
-.search-wrap{position:relative;margin-bottom:16px}
-.search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none;}
-input#search{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 16px 16px 44px;font-family:'Sora',sans-serif;font-size:15px;color:var(--text);outline:none;transition:border-color .2s;-webkit-appearance:none;}
-input#search::placeholder{color:var(--muted)}
-input#search:focus{border-color:var(--accent);background:var(--surface2)}
-.dropdown{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--surface2);border:1px solid var(--border);border-radius:16px;overflow:hidden;z-index:100;max-height:260px;overflow-y:auto;}
+/* search */
+.search-wrap{position:relative;margin-bottom:14px}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none;}
+input.search-input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 14px 14px 42px;font-family:'Sora',sans-serif;font-size:15px;color:var(--text);outline:none;transition:border-color .2s;-webkit-appearance:none;}
+input.search-input::placeholder{color:var(--muted)}
+input.search-input:focus{border-color:var(--accent);background:var(--surface2)}
+.dropdown{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--surface2);border:1px solid var(--border);border-radius:14px;overflow:hidden;z-index:100;max-height:260px;overflow-y:auto;}
 .dropdown::-webkit-scrollbar{width:4px}
 .dropdown::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
-.drop-item{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;transition:background .15s;border-bottom:1px solid rgba(255,255,255,.04);}
+.drop-item{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;transition:background .15s;border-bottom:1px solid rgba(255,255,255,.04);}
 .drop-item:last-child{border-bottom:none}
 .drop-item:hover,.drop-item:active{background:rgba(108,99,255,.15)}
-.drop-flag{font-size:22px;flex-shrink:0}
-.drop-name{font-size:14px;font-weight:500;color:var(--text)}
-.drop-country{font-size:12px;color:var(--muted);margin-top:1px}
-.drop-empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
-.city-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;gap:14px;}
-.city-flag{font-size:30px;flex-shrink:0}
-.city-name{font-size:16px;font-weight:600;color:var(--text)}
-.city-country{font-size:12px;color:var(--muted);margin-top:2px}
-.dst-pill{font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;background:rgba(255,190,0,.15);color:#ffbe00;border:1px solid rgba(255,190,0,.3);white-space:nowrap;margin-left:auto;}
+.drop-flag{font-size:20px;flex-shrink:0}
+.drop-main{font-size:14px;font-weight:500;color:var(--text)}
+.drop-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.drop-code{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--accent2);margin-left:auto;flex-shrink:0;background:rgba(0,212,170,.1);padding:2px 7px;border-radius:6px;}
+.drop-empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+/* selected card */
+.city-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+.city-flag{font-size:28px;flex-shrink:0}
+.city-name{font-size:15px;font-weight:600}
+.city-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.dst-pill{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;background:rgba(255,190,0,.15);color:#ffbe00;border:1px solid rgba(255,190,0,.3);white-space:nowrap;margin-left:auto;}
+/* labels */
 .section-label{font-size:11px;font-weight:600;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+/* time inputs */
 .time-inputs{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.time-field{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 8px;font-family:'DM Mono',monospace;font-size:34px;font-weight:500;color:var(--text);text-align:center;width:88px;outline:none;transition:border-color .2s;-webkit-appearance:none;}
+.time-field{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 6px;font-family:'DM Mono',monospace;font-size:32px;font-weight:500;color:var(--text);text-align:center;width:84px;outline:none;transition:border-color .2s;-webkit-appearance:none;}
 .time-field:focus{border-color:var(--accent)}
-.time-sep{font-family:'DM Mono',monospace;font-size:34px;color:var(--muted);font-weight:300}
-.time-note{font-size:12px;color:var(--muted);text-align:center;margin-bottom:16px}
-.result-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px 18px;position:relative;overflow:hidden;}
+.time-sep{font-family:'DM Mono',monospace;font-size:32px;color:var(--muted)}
+.time-note{font-size:12px;color:var(--muted);text-align:center;margin-bottom:14px}
+/* result */
+.result-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px 16px;position:relative;overflow:hidden;margin-bottom:12px;}
 .result-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(108,99,255,.06) 0%,transparent 60%);pointer-events:none;}
-.result-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:14px}
+.result-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:12px}
 .result-block{flex:1;text-align:center}
-.result-city-lbl{font-size:12px;color:var(--muted);margin-bottom:6px}
-.result-time{font-family:'DM Mono',monospace;font-size:40px;font-weight:500;letter-spacing:-2px;line-height:1;}
+.result-city-lbl{font-size:11px;color:var(--muted);margin-bottom:5px}
+.result-time{font-family:'DM Mono',monospace;font-size:38px;font-weight:500;letter-spacing:-2px;line-height:1;}
 .result-time.from{color:var(--text)}
 .result-time.to{color:var(--tw)}
-.day-diff{font-size:11px;color:#ff9966;margin-top:4px;font-weight:500}
-.arrow-wrap{display:flex;align-items:center;justify-content:center;padding-top:10px;flex-shrink:0;}
-.diff-bar{background:rgba(255,255,255,.04);border-radius:10px;padding:10px 14px;display:flex;align-items:center;}
+.day-diff{font-size:11px;color:#ff9966;margin-top:3px;font-weight:500}
+.arrow-mid{display:flex;align-items:center;justify-content:center;padding-top:8px;flex-shrink:0;font-size:18px;color:var(--muted)}
+.diff-bar{background:rgba(255,255,255,.04);border-radius:9px;padding:9px 13px;display:flex;align-items:center;}
 .diff-label{font-size:12px;color:var(--muted)}
 .diff-value{font-size:13px;font-weight:600;color:var(--accent2);margin-left:auto;font-family:'DM Mono',monospace}
-.dst-note{margin-top:12px;font-size:12px;color:#ffbe00;background:rgba(255,190,0,.08);border-radius:10px;padding:10px 14px;border:1px solid rgba(255,190,0,.2);line-height:1.6;}
-.world-list{display:flex;flex-direction:column;gap:8px;margin-top:4px;}
-.world-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;}
-.world-item-flag{font-size:24px;flex-shrink:0}
+.dst-note{margin-top:10px;font-size:12px;color:#ffbe00;background:rgba(255,190,0,.08);border-radius:9px;padding:9px 13px;border:1px solid rgba(255,190,0,.2);line-height:1.6;}
+/* world list */
+.world-list{display:flex;flex-direction:column;gap:7px;margin-top:4px;}
+.world-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px;}
+.world-item-flag{font-size:22px;flex-shrink:0}
 .world-item-info{flex:1}
-.world-item-name{font-size:14px;font-weight:500;color:var(--text)}
-.world-item-diff{font-size:11px;color:var(--muted);margin-top:2px}
-.world-item-time{font-family:'DM Mono',monospace;font-size:22px;font-weight:500;color:var(--tw);white-space:nowrap}
-.world-item-day{font-size:10px;color:#ff9966;text-align:right;margin-top:2px}
-.tip{margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:12px;color:var(--muted);line-height:1.7;display:flex;gap:10px;align-items:flex-start;}
-.tip-icon{font-size:16px;flex-shrink:0;margin-top:2px}
+.world-item-name{font-size:13px;font-weight:500}
+.world-item-diff{font-size:11px;color:var(--muted);margin-top:1px}
+.world-item-time{font-family:'DM Mono',monospace;font-size:20px;font-weight:500;color:var(--tw);white-space:nowrap}
+.world-item-day{font-size:10px;color:#ff9966;text-align:right;margin-top:1px}
+/* ── duration calculator ── */
+.dur-section{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;}
+.dur-row{display:flex;gap:8px;align-items:flex-end;margin-bottom:12px;flex-wrap:wrap;}
+.dur-col{display:flex;flex-direction:column;gap:5px;flex:1;min-width:120px;}
+.dur-col label{font-size:11px;font-weight:600;letter-spacing:1px;color:var(--muted);text-transform:uppercase;}
+.dur-input{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:'Sora',sans-serif;font-size:14px;color:var(--text);outline:none;width:100%;-webkit-appearance:none;}
+.dur-input:focus{border-color:var(--accent)}
+.dur-divider{font-size:18px;color:var(--muted);padding-bottom:10px;flex-shrink:0}
+.dur-result{background:rgba(108,99,255,.1);border:1px solid rgba(108,99,255,.3);border-radius:12px;padding:14px 16px;text-align:center;}
+.dur-result-main{font-family:'DM Mono',monospace;font-size:28px;font-weight:500;color:var(--accent2);letter-spacing:-1px;}
+.dur-result-sub{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.6}
+.dur-result-neg{color:#ff6b6b;font-size:13px;margin-top:6px;}
+/* tip */
+.tip{margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:12px;color:var(--muted);line-height:1.7;display:flex;gap:10px;align-items:flex-start;}
+/* tab panels */
+.panel{display:none}.panel.active{display:block}
 @media(prefers-color-scheme:light){
   :root{--bg:#f5f5fb;--surface:#fff;--surface2:#f0f0fa;--border:#e0e0f0;--text:#1a1a2e;--muted:#8888b0;}
   body::before{background:radial-gradient(ellipse 80% 50% at 20% 10%,rgba(108,99,255,.07) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 80% 80%,rgba(0,212,170,.05) 0%,transparent 60%);}
   .drop-item:hover{background:rgba(108,99,255,.08)}
+  .dur-input{color:var(--text)}
 }
 </style>
 </head>
@@ -89,247 +113,330 @@ input#search:focus{border-color:var(--accent);background:var(--surface2)}
   <div class="header">
     <span class="header-icon">🌏</span>
     <h1>時間換算</h1>
-    <p>台灣 ↔ 全球 200+ 城市</p>
+    <p>時區換算 · 機場搜尋 · 時距計算</p>
   </div>
 
-  <div class="mode-toggle">
-    <button class="mode-btn active" id="btn-forward" onclick="setMode('forward')">🌍 世界 → 台灣</button>
-    <button class="mode-btn" id="btn-reverse" onclick="setMode('reverse')">🇹🇼 台灣 → 世界</button>
+  <!-- 三頁分頁 -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('converter')">🌍 時區換算</button>
+    <button class="tab-btn" onclick="switchTab('reverse')">🇹🇼 台灣→世界</button>
+    <button class="tab-btn" onclick="switchTab('duration')">⏱ 時距計算</button>
   </div>
 
-  <div class="section-label" id="searchLabel">選擇城市</div>
-  <div class="search-wrap">
-    <span class="search-icon">🔍</span>
-    <input type="search" id="search" placeholder="城市名稱，例如：倫敦、紐約…" autocomplete="off" autocorrect="off" spellcheck="false">
-    <div class="dropdown" id="dropdown" style="display:none"></div>
-  </div>
-
-  <div class="city-card" id="cityCard">
-    <div class="city-flag" id="cityFlag">🇬🇧</div>
-    <div style="flex:1">
-      <div class="city-name" id="cityName">倫敦</div>
-      <div class="city-country" id="cityCountry">英國</div>
+  <!-- ══════════════ TAB 1: 世界→台灣 ══════════════ -->
+  <div class="panel active" id="panel-converter">
+    <div class="section-label">搜尋城市或機場</div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" id="search1" placeholder="城市、機場名稱或代號 例：TPE、倫敦、LHR" autocomplete="off" autocorrect="off" spellcheck="false">
+      <div class="dropdown" id="dropdown1" style="display:none"></div>
     </div>
-    <div class="dst-pill" id="dstPill" style="display:none">夏令時間</div>
-  </div>
-
-  <div class="section-label" id="timeLabel">輸入時間（24小時制）</div>
-  <div class="time-inputs">
-    <input class="time-field" id="hourInput" type="number" min="0" max="23" value="8" inputmode="numeric">
-    <span class="time-sep">:</span>
-    <input class="time-field" id="minInput" type="number" min="0" max="59" value="0" inputmode="numeric">
-  </div>
-  <div class="time-note" id="timeNote">輸入當地城市時間</div>
-
-  <!-- 正向：世界→台灣 -->
-  <div id="forwardResult">
+    <div class="city-card" id="cityCard1">
+      <div class="city-flag" id="cityFlag1">🇬🇧</div>
+      <div style="flex:1">
+        <div class="city-name" id="cityName1">倫敦</div>
+        <div class="city-sub" id="citySub1">英國 · LHR</div>
+      </div>
+      <div class="dst-pill" id="dstPill1" style="display:none">夏令時間</div>
+    </div>
+    <div class="section-label">輸入當地時間（24小時制）</div>
+    <div class="time-inputs">
+      <input class="time-field" id="h1" type="number" min="0" max="23" value="8" inputmode="numeric">
+      <span class="time-sep">:</span>
+      <input class="time-field" id="m1" type="number" min="0" max="59" value="0" inputmode="numeric">
+    </div>
+    <div class="time-note">0–23 時 · 0–59 分</div>
     <div class="result-card">
       <div class="result-row">
         <div class="result-block">
-          <div class="result-city-lbl" id="fromLabel">🇬🇧 倫敦</div>
-          <div class="result-time from" id="fromTime">08:00</div>
+          <div class="result-city-lbl" id="fromLbl1">🇬🇧 倫敦</div>
+          <div class="result-time from" id="fromT1">08:00</div>
         </div>
-        <div class="arrow-wrap"><span style="font-size:20px;color:var(--muted)">→</span></div>
+        <div class="arrow-mid">→</div>
         <div class="result-block">
           <div class="result-city-lbl">🇹🇼 台灣時間</div>
-          <div class="result-time to" id="toTime">—:—</div>
-          <div class="day-diff" id="dayDiff"></div>
+          <div class="result-time to" id="toT1">—</div>
+          <div class="day-diff" id="dayD1"></div>
         </div>
       </div>
-      <div class="diff-bar">
-        <span class="diff-label">時差</span>
-        <span class="diff-value" id="diffValue">—</span>
-      </div>
-      <div class="dst-note" id="dstNote" style="display:none"></div>
+      <div class="diff-bar"><span class="diff-label">時差</span><span class="diff-value" id="diffV1">—</span></div>
+      <div class="dst-note" id="dstN1" style="display:none"></div>
     </div>
   </div>
 
-  <!-- 反向：台灣→世界 -->
-  <div id="reverseResult" style="display:none">
-    <div class="result-card" style="margin-bottom:16px">
+  <!-- ══════════════ TAB 2: 台灣→世界 ══════════════ -->
+  <div class="panel" id="panel-reverse">
+    <div class="section-label">搜尋城市或機場（可選）</div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" id="search2" placeholder="城市、機場名稱或代號 例：NRT、東京" autocomplete="off" autocorrect="off" spellcheck="false">
+      <div class="dropdown" id="dropdown2" style="display:none"></div>
+    </div>
+    <div class="city-card" id="cityCard2">
+      <div class="city-flag" id="cityFlag2">🇬🇧</div>
+      <div style="flex:1">
+        <div class="city-name" id="cityName2">倫敦</div>
+        <div class="city-sub" id="citySub2">英國 · LHR</div>
+      </div>
+      <div class="dst-pill" id="dstPill2" style="display:none">夏令時間</div>
+    </div>
+    <div class="section-label">輸入台灣時間（24小時制）</div>
+    <div class="time-inputs">
+      <input class="time-field" id="h2" type="number" min="0" max="23" value="8" inputmode="numeric">
+      <span class="time-sep">:</span>
+      <input class="time-field" id="m2" type="number" min="0" max="59" value="0" inputmode="numeric">
+    </div>
+    <div class="time-note">輸入台灣時間，換算各地時間</div>
+    <div class="result-card">
       <div class="result-row">
         <div class="result-block">
           <div class="result-city-lbl">🇹🇼 台灣時間</div>
-          <div class="result-time from" id="twFromTime">08:00</div>
+          <div class="result-time from" id="twFrom2">08:00</div>
         </div>
-        <div class="arrow-wrap"><span style="font-size:20px;color:var(--muted)">→</span></div>
+        <div class="arrow-mid">→</div>
         <div class="result-block">
-          <div class="result-city-lbl" id="revCityLabel">🇬🇧 倫敦</div>
-          <div class="result-time to" id="revToTime">—:—</div>
-          <div class="day-diff" id="revDayDiff"></div>
+          <div class="result-city-lbl" id="revLbl2">🇬🇧 倫敦</div>
+          <div class="result-time to" id="revT2">—</div>
+          <div class="day-diff" id="revDay2"></div>
         </div>
       </div>
-      <div class="diff-bar">
-        <span class="diff-label">時差</span>
-        <span class="diff-value" id="revDiffValue">—</span>
-      </div>
-      <div class="dst-note" id="revDstNote" style="display:none"></div>
+      <div class="diff-bar"><span class="diff-label">時差</span><span class="diff-value" id="revDiff2">—</span></div>
+      <div class="dst-note" id="revDst2" style="display:none"></div>
     </div>
-
-    <div class="section-label">同一時間，其他主要城市</div>
+    <div class="section-label" style="margin-top:4px">同一時間，主要城市</div>
     <div class="world-list" id="worldList"></div>
   </div>
 
+  <!-- ══════════════ TAB 3: 時距計算 ══════════════ -->
+  <div class="panel" id="panel-duration">
+    <div class="dur-section">
+      <div class="section-label" style="margin-bottom:14px">開始時間</div>
+      <div class="dur-row">
+        <div class="dur-col">
+          <label>日期</label>
+          <input class="dur-input" type="date" id="d-start-date">
+        </div>
+        <div class="dur-col">
+          <label>時間</label>
+          <input class="dur-input" type="time" id="d-start-time" value="00:00">
+        </div>
+      </div>
+      <div class="section-label" style="margin-bottom:14px">結束時間</div>
+      <div class="dur-row">
+        <div class="dur-col">
+          <label>日期</label>
+          <input class="dur-input" type="date" id="d-end-date">
+        </div>
+        <div class="dur-col">
+          <label>時間</label>
+          <input class="dur-input" type="time" id="d-end-time" value="14:00">
+        </div>
+      </div>
+      <div class="dur-result" id="durResult">
+        <div class="dur-result-main" id="durMain">—</div>
+        <div class="dur-result-sub" id="durSub">請輸入開始與結束時間</div>
+      </div>
+    </div>
+
+    <!-- 快速設定按鈕 -->
+    <div style="margin-top:12px">
+      <div class="section-label">快速設定</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button onclick="setQuick(1)" style="padding:7px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:'Sora',sans-serif;font-size:12px;cursor:pointer;">從現在開始</button>
+        <button onclick="setQuick(2)" style="padding:7px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:'Sora',sans-serif;font-size:12px;cursor:pointer;">到現在結束</button>
+        <button onclick="setQuick(3)" style="padding:7px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:'Sora',sans-serif;font-size:12px;cursor:pointer;">清除</button>
+      </div>
+    </div>
+  </div>
+
   <div class="tip">
-    <span class="tip-icon">📲</span>
-    <span>iPhone Safari 開啟 → 分享 → 加入主畫面，即可像 App 使用！</span>
+    <span style="font-size:16px;flex-shrink:0">📲</span>
+    <span>iPhone Safari → 分享 → 加入主畫面，即可像 App 使用！</span>
   </div>
 </div>
 
 <script>
-const CITIES=[
-  {name:'台北',country:'台灣',tz:'Asia/Taipei',flag:'🇹🇼'},
-  {name:'東京',country:'日本',tz:'Asia/Tokyo',flag:'🇯🇵'},
-  {name:'大阪',country:'日本',tz:'Asia/Tokyo',flag:'🇯🇵'},
-  {name:'札幌',country:'日本',tz:'Asia/Tokyo',flag:'🇯🇵'},
-  {name:'首爾',country:'韓國',tz:'Asia/Seoul',flag:'🇰🇷'},
-  {name:'釜山',country:'韓國',tz:'Asia/Seoul',flag:'🇰🇷'},
-  {name:'北京',country:'中國',tz:'Asia/Shanghai',flag:'🇨🇳'},
-  {name:'上海',country:'中國',tz:'Asia/Shanghai',flag:'🇨🇳'},
-  {name:'廣州',country:'中國',tz:'Asia/Shanghai',flag:'🇨🇳'},
-  {name:'深圳',country:'中國',tz:'Asia/Shanghai',flag:'🇨🇳'},
-  {name:'成都',country:'中國',tz:'Asia/Shanghai',flag:'🇨🇳'},
-  {name:'重慶',country:'中國',tz:'Asia/Shanghai',flag:'🇨🇳'},
-  {name:'武漢',country:'中國',tz:'Asia/Shanghai',flag:'🇨🇳'},
-  {name:'香港',country:'香港',tz:'Asia/Hong_Kong',flag:'🇭🇰'},
-  {name:'澳門',country:'澳門',tz:'Asia/Macau',flag:'🇲🇴'},
-  {name:'新加坡',country:'新加坡',tz:'Asia/Singapore',flag:'🇸🇬'},
-  {name:'吉隆坡',country:'馬來西亞',tz:'Asia/Kuala_Lumpur',flag:'🇲🇾'},
-  {name:'曼谷',country:'泰國',tz:'Asia/Bangkok',flag:'🇹🇭'},
-  {name:'清邁',country:'泰國',tz:'Asia/Bangkok',flag:'🇹🇭'},
-  {name:'胡志明市',country:'越南',tz:'Asia/Ho_Chi_Minh',flag:'🇻🇳'},
-  {name:'河內',country:'越南',tz:'Asia/Ho_Chi_Minh',flag:'🇻🇳'},
-  {name:'雅加達',country:'印尼',tz:'Asia/Jakarta',flag:'🇮🇩'},
-  {name:'峇里島',country:'印尼',tz:'Asia/Makassar',flag:'🇮🇩'},
-  {name:'馬尼拉',country:'菲律賓',tz:'Asia/Manila',flag:'🇵🇭'},
-  {name:'仰光',country:'緬甸',tz:'Asia/Rangoon',flag:'🇲🇲'},
-  {name:'達卡',country:'孟加拉',tz:'Asia/Dhaka',flag:'🇧🇩'},
-  {name:'孟買',country:'印度',tz:'Asia/Kolkata',flag:'🇮🇳'},
-  {name:'新德里',country:'印度',tz:'Asia/Kolkata',flag:'🇮🇳'},
-  {name:'班加羅爾',country:'印度',tz:'Asia/Kolkata',flag:'🇮🇳'},
-  {name:'卡拉奇',country:'巴基斯坦',tz:'Asia/Karachi',flag:'🇵🇰'},
-  {name:'喀布爾',country:'阿富汗',tz:'Asia/Kabul',flag:'🇦🇫'},
-  {name:'德黑蘭',country:'伊朗',tz:'Asia/Tehran',flag:'🇮🇷'},
-  {name:'杜拜',country:'阿聯酋',tz:'Asia/Dubai',flag:'🇦🇪'},
-  {name:'阿布達比',country:'阿聯酋',tz:'Asia/Dubai',flag:'🇦🇪'},
-  {name:'利雅德',country:'沙烏地',tz:'Asia/Riyadh',flag:'🇸🇦'},
-  {name:'科威特市',country:'科威特',tz:'Asia/Kuwait',flag:'🇰🇼'},
-  {name:'多哈',country:'卡達',tz:'Asia/Qatar',flag:'🇶🇦'},
-  {name:'馬斯喀特',country:'阿曼',tz:'Asia/Muscat',flag:'🇴🇲'},
-  {name:'貝魯特',country:'黎巴嫩',tz:'Asia/Beirut',flag:'🇱🇧'},
-  {name:'安曼',country:'約旦',tz:'Asia/Amman',flag:'🇯🇴'},
-  {name:'特拉維夫',country:'以色列',tz:'Asia/Jerusalem',flag:'🇮🇱'},
-  {name:'巴格達',country:'伊拉克',tz:'Asia/Baghdad',flag:'🇮🇶'},
-  {name:'伊斯坦堡',country:'土耳其',tz:'Europe/Istanbul',flag:'🇹🇷'},
-  {name:'阿拉木圖',country:'哈薩克',tz:'Asia/Almaty',flag:'🇰🇿'},
-  {name:'烏蘭巴托',country:'蒙古',tz:'Asia/Ulaanbaatar',flag:'🇲🇳'},
-  {name:'科倫坡',country:'斯里蘭卡',tz:'Asia/Colombo',flag:'🇱🇰'},
-  {name:'加德滿都',country:'尼泊爾',tz:'Asia/Kathmandu',flag:'🇳🇵'},
-  {name:'倫敦',country:'英國',tz:'Europe/London',flag:'🇬🇧'},
-  {name:'曼徹斯特',country:'英國',tz:'Europe/London',flag:'🇬🇧'},
-  {name:'都柏林',country:'愛爾蘭',tz:'Europe/Dublin',flag:'🇮🇪'},
-  {name:'巴黎',country:'法國',tz:'Europe/Paris',flag:'🇫🇷'},
-  {name:'里昂',country:'法國',tz:'Europe/Paris',flag:'🇫🇷'},
-  {name:'柏林',country:'德國',tz:'Europe/Berlin',flag:'🇩🇪'},
-  {name:'慕尼黑',country:'德國',tz:'Europe/Berlin',flag:'🇩🇪'},
-  {name:'漢堡',country:'德國',tz:'Europe/Berlin',flag:'🇩🇪'},
-  {name:'法蘭克福',country:'德國',tz:'Europe/Berlin',flag:'🇩🇪'},
-  {name:'阿姆斯特丹',country:'荷蘭',tz:'Europe/Amsterdam',flag:'🇳🇱'},
-  {name:'布魯塞爾',country:'比利時',tz:'Europe/Brussels',flag:'🇧🇪'},
-  {name:'蘇黎世',country:'瑞士',tz:'Europe/Zurich',flag:'🇨🇭'},
-  {name:'日內瓦',country:'瑞士',tz:'Europe/Zurich',flag:'🇨🇭'},
-  {name:'維也納',country:'奧地利',tz:'Europe/Vienna',flag:'🇦🇹'},
-  {name:'布拉格',country:'捷克',tz:'Europe/Prague',flag:'🇨🇿'},
-  {name:'華沙',country:'波蘭',tz:'Europe/Warsaw',flag:'🇵🇱'},
-  {name:'布達佩斯',country:'匈牙利',tz:'Europe/Budapest',flag:'🇭🇺'},
-  {name:'斯德哥爾摩',country:'瑞典',tz:'Europe/Stockholm',flag:'🇸🇪'},
-  {name:'哥本哈根',country:'丹麥',tz:'Europe/Copenhagen',flag:'🇩🇰'},
-  {name:'赫爾辛基',country:'芬蘭',tz:'Europe/Helsinki',flag:'🇫🇮'},
-  {name:'奧斯陸',country:'挪威',tz:'Europe/Oslo',flag:'🇳🇴'},
-  {name:'馬德里',country:'西班牙',tz:'Europe/Madrid',flag:'🇪🇸'},
-  {name:'巴塞隆納',country:'西班牙',tz:'Europe/Madrid',flag:'🇪🇸'},
-  {name:'里斯本',country:'葡萄牙',tz:'Europe/Lisbon',flag:'🇵🇹'},
-  {name:'羅馬',country:'義大利',tz:'Europe/Rome',flag:'🇮🇹'},
-  {name:'米蘭',country:'義大利',tz:'Europe/Rome',flag:'🇮🇹'},
-  {name:'雅典',country:'希臘',tz:'Europe/Athens',flag:'🇬🇷'},
-  {name:'布加勒斯特',country:'羅馬尼亞',tz:'Europe/Bucharest',flag:'🇷🇴'},
-  {name:'基輔',country:'烏克蘭',tz:'Europe/Kiev',flag:'🇺🇦'},
-  {name:'莫斯科',country:'俄羅斯',tz:'Europe/Moscow',flag:'🇷🇺'},
-  {name:'聖彼得堡',country:'俄羅斯',tz:'Europe/Moscow',flag:'🇷🇺'},
-  {name:'海參崴',country:'俄羅斯',tz:'Asia/Vladivostok',flag:'🇷🇺'},
-  {name:'里加',country:'拉脫維亞',tz:'Europe/Riga',flag:'🇱🇻'},
-  {name:'塔林',country:'愛沙尼亞',tz:'Europe/Tallinn',flag:'🇪🇪'},
-  {name:'開羅',country:'埃及',tz:'Africa/Cairo',flag:'🇪🇬'},
-  {name:'拉哥斯',country:'奈及利亞',tz:'Africa/Lagos',flag:'🇳🇬'},
-  {name:'內羅畢',country:'肯亞',tz:'Africa/Nairobi',flag:'🇰🇪'},
-  {name:'約翰尼斯堡',country:'南非',tz:'Africa/Johannesburg',flag:'🇿🇦'},
-  {name:'開普敦',country:'南非',tz:'Africa/Johannesburg',flag:'🇿🇦'},
-  {name:'卡薩布蘭卡',country:'摩洛哥',tz:'Africa/Casablanca',flag:'🇲🇦'},
-  {name:'亞的斯亞貝巴',country:'衣索比亞',tz:'Africa/Addis_Ababa',flag:'🇪🇹'},
-  {name:'達累斯薩拉姆',country:'坦尚尼亞',tz:'Africa/Dar_es_Salaam',flag:'🇹🇿'},
-  {name:'阿克拉',country:'迦納',tz:'Africa/Accra',flag:'🇬🇭'},
-  {name:'雪梨',country:'澳大利亞',tz:'Australia/Sydney',flag:'🇦🇺'},
-  {name:'墨爾本',country:'澳大利亞',tz:'Australia/Melbourne',flag:'🇦🇺'},
-  {name:'布里斯班',country:'澳大利亞',tz:'Australia/Brisbane',flag:'🇦🇺'},
-  {name:'伯斯',country:'澳大利亞',tz:'Australia/Perth',flag:'🇦🇺'},
-  {name:'阿德雷德',country:'澳大利亞',tz:'Australia/Adelaide',flag:'🇦🇺'},
-  {name:'奧克蘭',country:'紐西蘭',tz:'Pacific/Auckland',flag:'🇳🇿'},
-  {name:'威靈頓',country:'紐西蘭',tz:'Pacific/Auckland',flag:'🇳🇿'},
-  {name:'夏威夷',country:'美國',tz:'Pacific/Honolulu',flag:'🇺🇸'},
-  {name:'關島',country:'關島',tz:'Pacific/Guam',flag:'🇬🇺'},
-  {name:'紐約',country:'美國',tz:'America/New_York',flag:'🇺🇸'},
-  {name:'波士頓',country:'美國',tz:'America/New_York',flag:'🇺🇸'},
-  {name:'邁阿密',country:'美國',tz:'America/New_York',flag:'🇺🇸'},
-  {name:'亞特蘭大',country:'美國',tz:'America/New_York',flag:'🇺🇸'},
-  {name:'華盛頓DC',country:'美國',tz:'America/New_York',flag:'🇺🇸'},
-  {name:'芝加哥',country:'美國',tz:'America/Chicago',flag:'🇺🇸'},
-  {name:'休士頓',country:'美國',tz:'America/Chicago',flag:'🇺🇸'},
-  {name:'達拉斯',country:'美國',tz:'America/Chicago',flag:'🇺🇸'},
-  {name:'丹佛',country:'美國',tz:'America/Denver',flag:'🇺🇸'},
-  {name:'鳳凰城',country:'美國',tz:'America/Phoenix',flag:'🇺🇸'},
-  {name:'洛杉磯',country:'美國',tz:'America/Los_Angeles',flag:'🇺🇸'},
-  {name:'舊金山',country:'美國',tz:'America/Los_Angeles',flag:'🇺🇸'},
-  {name:'西雅圖',country:'美國',tz:'America/Los_Angeles',flag:'🇺🇸'},
-  {name:'拉斯維加斯',country:'美國',tz:'America/Los_Angeles',flag:'🇺🇸'},
-  {name:'安克拉治',country:'美國',tz:'America/Anchorage',flag:'🇺🇸'},
-  {name:'多倫多',country:'加拿大',tz:'America/Toronto',flag:'🇨🇦'},
-  {name:'蒙特婁',country:'加拿大',tz:'America/Toronto',flag:'🇨🇦'},
-  {name:'溫哥華',country:'加拿大',tz:'America/Vancouver',flag:'🇨🇦'},
-  {name:'卡加利',country:'加拿大',tz:'America/Edmonton',flag:'🇨🇦'},
-  {name:'墨西哥城',country:'墨西哥',tz:'America/Mexico_City',flag:'🇲🇽'},
-  {name:'坎昆',country:'墨西哥',tz:'America/Cancun',flag:'🇲🇽'},
-  {name:'聖保羅',country:'巴西',tz:'America/Sao_Paulo',flag:'🇧🇷'},
-  {name:'里約熱內盧',country:'巴西',tz:'America/Sao_Paulo',flag:'🇧🇷'},
-  {name:'布宜諾斯艾利斯',country:'阿根廷',tz:'America/Argentina/Buenos_Aires',flag:'🇦🇷'},
-  {name:'聖地牙哥',country:'智利',tz:'America/Santiago',flag:'🇨🇱'},
-  {name:'波哥大',country:'哥倫比亞',tz:'America/Bogota',flag:'🇨🇴'},
-  {name:'利馬',country:'秘魯',tz:'America/Lima',flag:'🇵🇪'},
-  {name:'卡拉卡斯',country:'委內瑞拉',tz:'America/Caracas',flag:'🇻🇪'},
-  {name:'巴拿馬城',country:'巴拿馬',tz:'America/Panama',flag:'🇵🇦'},
-  {name:'哈瓦那',country:'古巴',tz:'America/Havana',flag:'🇨🇺'},
+// ── 資料：城市 + 機場 ──
+const PLACES=[
+  // 台灣
+  {name:'台北',sub:'台灣',tz:'Asia/Taipei',flag:'🇹🇼',codes:['TPE','TSA']},
+  {name:'桃園機場',sub:'台灣 · 桃園',tz:'Asia/Taipei',flag:'🇹🇼',codes:['TPE']},
+  {name:'松山機場',sub:'台灣 · 台北',tz:'Asia/Taipei',flag:'🇹🇼',codes:['TSA']},
+  {name:'高雄',sub:'台灣',tz:'Asia/Taipei',flag:'🇹🇼',codes:['KHH']},
+  // 日本
+  {name:'東京',sub:'日本',tz:'Asia/Tokyo',flag:'🇯🇵',codes:['NRT','HND']},
+  {name:'成田機場',sub:'日本 · 東京',tz:'Asia/Tokyo',flag:'🇯🇵',codes:['NRT']},
+  {name:'羽田機場',sub:'日本 · 東京',tz:'Asia/Tokyo',flag:'🇯🇵',codes:['HND']},
+  {name:'大阪',sub:'日本',tz:'Asia/Tokyo',flag:'🇯🇵',codes:['KIX','ITM']},
+  {name:'關西機場',sub:'日本 · 大阪',tz:'Asia/Tokyo',flag:'🇯🇵',codes:['KIX']},
+  {name:'伊丹機場',sub:'日本 · 大阪',tz:'Asia/Tokyo',flag:'🇯🇵',codes:['ITM']},
+  {name:'札幌',sub:'日本',tz:'Asia/Tokyo',flag:'🇯🇵',codes:['CTS']},
+  {name:'新千歲機場',sub:'日本 · 札幌',tz:'Asia/Tokyo',flag:'🇯🇵',codes:['CTS']},
+  {name:'名古屋',sub:'日本',tz:'Asia/Tokyo',flag:'🇯🇵',codes:['NGO']},
+  {name:'福岡',sub:'日本',tz:'Asia/Tokyo',flag:'🇯🇵',codes:['FUK']},
+  {name:'那霸',sub:'日本 · 沖繩',tz:'Asia/Tokyo',flag:'🇯🇵',codes:['OKA']},
+  // 韓國
+  {name:'首爾',sub:'韓國',tz:'Asia/Seoul',flag:'🇰🇷',codes:['ICN','GMP']},
+  {name:'仁川機場',sub:'韓國 · 首爾',tz:'Asia/Seoul',flag:'🇰🇷',codes:['ICN']},
+  {name:'金浦機場',sub:'韓國 · 首爾',tz:'Asia/Seoul',flag:'🇰🇷',codes:['GMP']},
+  {name:'釜山',sub:'韓國',tz:'Asia/Seoul',flag:'🇰🇷',codes:['PUS']},
+  {name:'濟州',sub:'韓國',tz:'Asia/Seoul',flag:'🇰🇷',codes:['CJU']},
+  // 中國
+  {name:'北京',sub:'中國',tz:'Asia/Shanghai',flag:'🇨🇳',codes:['PEK','PKX']},
+  {name:'首都機場',sub:'中國 · 北京',tz:'Asia/Shanghai',flag:'🇨🇳',codes:['PEK']},
+  {name:'大興機場',sub:'中國 · 北京',tz:'Asia/Shanghai',flag:'🇨🇳',codes:['PKX']},
+  {name:'上海',sub:'中國',tz:'Asia/Shanghai',flag:'🇨🇳',codes:['PVG','SHA']},
+  {name:'浦東機場',sub:'中國 · 上海',tz:'Asia/Shanghai',flag:'🇨🇳',codes:['PVG']},
+  {name:'虹橋機場',sub:'中國 · 上海',tz:'Asia/Shanghai',flag:'🇨🇳',codes:['SHA']},
+  {name:'廣州',sub:'中國',tz:'Asia/Shanghai',flag:'🇨🇳',codes:['CAN']},
+  {name:'深圳',sub:'中國',tz:'Asia/Shanghai',flag:'🇨🇳',codes:['SZX']},
+  {name:'成都',sub:'中國',tz:'Asia/Shanghai',flag:'🇨🇳',codes:['CTU','TFU']},
+  // 香港/澳門
+  {name:'香港',sub:'香港',tz:'Asia/Hong_Kong',flag:'🇭🇰',codes:['HKG']},
+  {name:'香港機場',sub:'香港',tz:'Asia/Hong_Kong',flag:'🇭🇰',codes:['HKG']},
+  {name:'澳門',sub:'澳門',tz:'Asia/Macau',flag:'🇲🇴',codes:['MFM']},
+  // 東南亞
+  {name:'新加坡',sub:'新加坡',tz:'Asia/Singapore',flag:'🇸🇬',codes:['SIN']},
+  {name:'樟宜機場',sub:'新加坡',tz:'Asia/Singapore',flag:'🇸🇬',codes:['SIN']},
+  {name:'吉隆坡',sub:'馬來西亞',tz:'Asia/Kuala_Lumpur',flag:'🇲🇾',codes:['KUL']},
+  {name:'曼谷',sub:'泰國',tz:'Asia/Bangkok',flag:'🇹🇭',codes:['BKK','DMK']},
+  {name:'素萬那普機場',sub:'泰國 · 曼谷',tz:'Asia/Bangkok',flag:'🇹🇭',codes:['BKK']},
+  {name:'廊曼機場',sub:'泰國 · 曼谷',tz:'Asia/Bangkok',flag:'🇹🇭',codes:['DMK']},
+  {name:'清邁',sub:'泰國',tz:'Asia/Bangkok',flag:'🇹🇭',codes:['CNX']},
+  {name:'普吉島',sub:'泰國',tz:'Asia/Bangkok',flag:'🇹🇭',codes:['HKT']},
+  {name:'胡志明市',sub:'越南',tz:'Asia/Ho_Chi_Minh',flag:'🇻🇳',codes:['SGN']},
+  {name:'河內',sub:'越南',tz:'Asia/Ho_Chi_Minh',flag:'🇻🇳',codes:['HAN']},
+  {name:'峴港',sub:'越南',tz:'Asia/Ho_Chi_Minh',flag:'🇻🇳',codes:['DAD']},
+  {name:'雅加達',sub:'印尼',tz:'Asia/Jakarta',flag:'🇮🇩',codes:['CGK']},
+  {name:'峇里島',sub:'印尼',tz:'Asia/Makassar',flag:'🇮🇩',codes:['DPS']},
+  {name:'馬尼拉',sub:'菲律賓',tz:'Asia/Manila',flag:'🇵🇭',codes:['MNL']},
+  {name:'宿霧',sub:'菲律賓',tz:'Asia/Manila',flag:'🇵🇭',codes:['CEB']},
+  {name:'仰光',sub:'緬甸',tz:'Asia/Rangoon',flag:'🇲🇲',codes:['RGN']},
+  {name:'達卡',sub:'孟加拉',tz:'Asia/Dhaka',flag:'🇧🇩',codes:['DAC']},
+  // 南亞
+  {name:'孟買',sub:'印度',tz:'Asia/Kolkata',flag:'🇮🇳',codes:['BOM']},
+  {name:'新德里',sub:'印度',tz:'Asia/Kolkata',flag:'🇮🇳',codes:['DEL']},
+  {name:'班加羅爾',sub:'印度',tz:'Asia/Kolkata',flag:'🇮🇳',codes:['BLR']},
+  {name:'卡拉奇',sub:'巴基斯坦',tz:'Asia/Karachi',flag:'🇵🇰',codes:['KHI']},
+  {name:'加德滿都',sub:'尼泊爾',tz:'Asia/Kathmandu',flag:'🇳🇵',codes:['KTM']},
+  {name:'科倫坡',sub:'斯里蘭卡',tz:'Asia/Colombo',flag:'🇱🇰',codes:['CMB']},
+  // 中東
+  {name:'杜拜',sub:'阿聯酋',tz:'Asia/Dubai',flag:'🇦🇪',codes:['DXB','DWC']},
+  {name:'杜拜機場',sub:'阿聯酋',tz:'Asia/Dubai',flag:'🇦🇪',codes:['DXB']},
+  {name:'阿布達比',sub:'阿聯酋',tz:'Asia/Dubai',flag:'🇦🇪',codes:['AUH']},
+  {name:'多哈',sub:'卡達',tz:'Asia/Qatar',flag:'🇶🇦',codes:['DOH']},
+  {name:'利雅德',sub:'沙烏地',tz:'Asia/Riyadh',flag:'🇸🇦',codes:['RUH']},
+  {name:'吉達',sub:'沙烏地',tz:'Asia/Riyadh',flag:'🇸🇦',codes:['JED']},
+  {name:'科威特市',sub:'科威特',tz:'Asia/Kuwait',flag:'🇰🇼',codes:['KWI']},
+  {name:'特拉維夫',sub:'以色列',tz:'Asia/Jerusalem',flag:'🇮🇱',codes:['TLV']},
+  {name:'伊斯坦堡',sub:'土耳其',tz:'Europe/Istanbul',flag:'🇹🇷',codes:['IST','SAW']},
+  {name:'伊斯坦堡機場',sub:'土耳其',tz:'Europe/Istanbul',flag:'🇹🇷',codes:['IST']},
+  // 歐洲
+  {name:'倫敦',sub:'英國',tz:'Europe/London',flag:'🇬🇧',codes:['LHR','LGW','STN','LTN']},
+  {name:'希斯羅機場',sub:'英國 · 倫敦',tz:'Europe/London',flag:'🇬🇧',codes:['LHR']},
+  {name:'蓋威克機場',sub:'英國 · 倫敦',tz:'Europe/London',flag:'🇬🇧',codes:['LGW']},
+  {name:'史坦斯特機場',sub:'英國 · 倫敦',tz:'Europe/London',flag:'🇬🇧',codes:['STN']},
+  {name:'曼徹斯特',sub:'英國',tz:'Europe/London',flag:'🇬🇧',codes:['MAN']},
+  {name:'愛丁堡',sub:'英國',tz:'Europe/London',flag:'🇬🇧',codes:['EDI']},
+  {name:'都柏林',sub:'愛爾蘭',tz:'Europe/Dublin',flag:'🇮🇪',codes:['DUB']},
+  {name:'巴黎',sub:'法國',tz:'Europe/Paris',flag:'🇫🇷',codes:['CDG','ORY']},
+  {name:'戴高樂機場',sub:'法國 · 巴黎',tz:'Europe/Paris',flag:'🇫🇷',codes:['CDG']},
+  {name:'奧利機場',sub:'法國 · 巴黎',tz:'Europe/Paris',flag:'🇫🇷',codes:['ORY']},
+  {name:'柏林',sub:'德國',tz:'Europe/Berlin',flag:'🇩🇪',codes:['BER']},
+  {name:'慕尼黑',sub:'德國',tz:'Europe/Berlin',flag:'🇩🇪',codes:['MUC']},
+  {name:'法蘭克福',sub:'德國',tz:'Europe/Berlin',flag:'🇩🇪',codes:['FRA']},
+  {name:'漢堡',sub:'德國',tz:'Europe/Berlin',flag:'🇩🇪',codes:['HAM']},
+  {name:'阿姆斯特丹',sub:'荷蘭',tz:'Europe/Amsterdam',flag:'🇳🇱',codes:['AMS']},
+  {name:'史基浦機場',sub:'荷蘭 · 阿姆斯特丹',tz:'Europe/Amsterdam',flag:'🇳🇱',codes:['AMS']},
+  {name:'布魯塞爾',sub:'比利時',tz:'Europe/Brussels',flag:'🇧🇪',codes:['BRU']},
+  {name:'蘇黎世',sub:'瑞士',tz:'Europe/Zurich',flag:'🇨🇭',codes:['ZRH']},
+  {name:'日內瓦',sub:'瑞士',tz:'Europe/Zurich',flag:'🇨🇭',codes:['GVA']},
+  {name:'維也納',sub:'奧地利',tz:'Europe/Vienna',flag:'🇦🇹',codes:['VIE']},
+  {name:'布拉格',sub:'捷克',tz:'Europe/Prague',flag:'🇨🇿',codes:['PRG']},
+  {name:'華沙',sub:'波蘭',tz:'Europe/Warsaw',flag:'🇵🇱',codes:['WAW']},
+  {name:'布達佩斯',sub:'匈牙利',tz:'Europe/Budapest',flag:'🇭🇺',codes:['BUD']},
+  {name:'斯德哥爾摩',sub:'瑞典',tz:'Europe/Stockholm',flag:'🇸🇪',codes:['ARN']},
+  {name:'哥本哈根',sub:'丹麥',tz:'Europe/Copenhagen',flag:'🇩🇰',codes:['CPH']},
+  {name:'赫爾辛基',sub:'芬蘭',tz:'Europe/Helsinki',flag:'🇫🇮',codes:['HEL']},
+  {name:'奧斯陸',sub:'挪威',tz:'Europe/Oslo',flag:'🇳🇴',codes:['OSL']},
+  {name:'馬德里',sub:'西班牙',tz:'Europe/Madrid',flag:'🇪🇸',codes:['MAD']},
+  {name:'巴塞隆納',sub:'西班牙',tz:'Europe/Madrid',flag:'🇪🇸',codes:['BCN']},
+  {name:'里斯本',sub:'葡萄牙',tz:'Europe/Lisbon',flag:'🇵🇹',codes:['LIS']},
+  {name:'羅馬',sub:'義大利',tz:'Europe/Rome',flag:'🇮🇹',codes:['FCO']},
+  {name:'米蘭',sub:'義大利',tz:'Europe/Rome',flag:'🇮🇹',codes:['MXP','LIN']},
+  {name:'雅典',sub:'希臘',tz:'Europe/Athens',flag:'🇬🇷',codes:['ATH']},
+  {name:'莫斯科',sub:'俄羅斯',tz:'Europe/Moscow',flag:'🇷🇺',codes:['SVO','DME']},
+  {name:'謝列梅捷沃機場',sub:'俄羅斯 · 莫斯科',tz:'Europe/Moscow',flag:'🇷🇺',codes:['SVO']},
+  // 非洲
+  {name:'開羅',sub:'埃及',tz:'Africa/Cairo',flag:'🇪🇬',codes:['CAI']},
+  {name:'內羅畢',sub:'肯亞',tz:'Africa/Nairobi',flag:'🇰🇪',codes:['NBO']},
+  {name:'約翰尼斯堡',sub:'南非',tz:'Africa/Johannesburg',flag:'🇿🇦',codes:['JNB']},
+  {name:'開普敦',sub:'南非',tz:'Africa/Johannesburg',flag:'🇿🇦',codes:['CPT']},
+  {name:'卡薩布蘭卡',sub:'摩洛哥',tz:'Africa/Casablanca',flag:'🇲🇦',codes:['CMN']},
+  {name:'拉哥斯',sub:'奈及利亞',tz:'Africa/Lagos',flag:'🇳🇬',codes:['LOS']},
+  // 大洋洲
+  {name:'雪梨',sub:'澳大利亞',tz:'Australia/Sydney',flag:'🇦🇺',codes:['SYD']},
+  {name:'墨爾本',sub:'澳大利亞',tz:'Australia/Melbourne',flag:'🇦🇺',codes:['MEL']},
+  {name:'布里斯班',sub:'澳大利亞',tz:'Australia/Brisbane',flag:'🇦🇺',codes:['BNE']},
+  {name:'伯斯',sub:'澳大利亞',tz:'Australia/Perth',flag:'🇦🇺',codes:['PER']},
+  {name:'阿德雷德',sub:'澳大利亞',tz:'Australia/Adelaide',flag:'🇦🇺',codes:['ADL']},
+  {name:'奧克蘭',sub:'紐西蘭',tz:'Pacific/Auckland',flag:'🇳🇿',codes:['AKL']},
+  {name:'夏威夷',sub:'美國',tz:'Pacific/Honolulu',flag:'🇺🇸',codes:['HNL']},
+  {name:'關島',sub:'關島',tz:'Pacific/Guam',flag:'🇬🇺',codes:['GUM']},
+  // 北美
+  {name:'紐約',sub:'美國',tz:'America/New_York',flag:'🇺🇸',codes:['JFK','LGA','EWR']},
+  {name:'甘迺迪機場',sub:'美國 · 紐約',tz:'America/New_York',flag:'🇺🇸',codes:['JFK']},
+  {name:'拉瓜地亞機場',sub:'美國 · 紐約',tz:'America/New_York',flag:'🇺🇸',codes:['LGA']},
+  {name:'紐瓦克機場',sub:'美國 · 紐約',tz:'America/New_York',flag:'🇺🇸',codes:['EWR']},
+  {name:'波士頓',sub:'美國',tz:'America/New_York',flag:'🇺🇸',codes:['BOS']},
+  {name:'邁阿密',sub:'美國',tz:'America/New_York',flag:'🇺🇸',codes:['MIA']},
+  {name:'亞特蘭大',sub:'美國',tz:'America/New_York',flag:'🇺🇸',codes:['ATL']},
+  {name:'華盛頓DC',sub:'美國',tz:'America/New_York',flag:'🇺🇸',codes:['IAD','DCA']},
+  {name:'奧黑爾機場',sub:'美國 · 芝加哥',tz:'America/Chicago',flag:'🇺🇸',codes:['ORD']},
+  {name:'芝加哥',sub:'美國',tz:'America/Chicago',flag:'🇺🇸',codes:['ORD','MDW']},
+  {name:'休士頓',sub:'美國',tz:'America/Chicago',flag:'🇺🇸',codes:['IAH','HOU']},
+  {name:'達拉斯',sub:'美國',tz:'America/Chicago',flag:'🇺🇸',codes:['DFW','DAL']},
+  {name:'洛杉磯',sub:'美國',tz:'America/Los_Angeles',flag:'🇺🇸',codes:['LAX']},
+  {name:'舊金山',sub:'美國',tz:'America/Los_Angeles',flag:'🇺🇸',codes:['SFO']},
+  {name:'西雅圖',sub:'美國',tz:'America/Los_Angeles',flag:'🇺🇸',codes:['SEA']},
+  {name:'拉斯維加斯',sub:'美國',tz:'America/Los_Angeles',flag:'🇺🇸',codes:['LAS']},
+  {name:'丹佛',sub:'美國',tz:'America/Denver',flag:'🇺🇸',codes:['DEN']},
+  {name:'鳳凰城',sub:'美國',tz:'America/Phoenix',flag:'🇺🇸',codes:['PHX']},
+  {name:'多倫多',sub:'加拿大',tz:'America/Toronto',flag:'🇨🇦',codes:['YYZ']},
+  {name:'溫哥華',sub:'加拿大',tz:'America/Vancouver',flag:'🇨🇦',codes:['YVR']},
+  {name:'蒙特婁',sub:'加拿大',tz:'America/Toronto',flag:'🇨🇦',codes:['YUL']},
+  {name:'墨西哥城',sub:'墨西哥',tz:'America/Mexico_City',flag:'🇲🇽',codes:['MEX']},
+  {name:'坎昆',sub:'墨西哥',tz:'America/Cancun',flag:'🇲🇽',codes:['CUN']},
+  // 中南美
+  {name:'聖保羅',sub:'巴西',tz:'America/Sao_Paulo',flag:'🇧🇷',codes:['GRU','CGH']},
+  {name:'里約熱內盧',sub:'巴西',tz:'America/Sao_Paulo',flag:'🇧🇷',codes:['GIG','SDU']},
+  {name:'布宜諾斯艾利斯',sub:'阿根廷',tz:'America/Argentina/Buenos_Aires',flag:'🇦🇷',codes:['EZE','AEP']},
+  {name:'聖地牙哥',sub:'智利',tz:'America/Santiago',flag:'🇨🇱',codes:['SCL']},
+  {name:'波哥大',sub:'哥倫比亞',tz:'America/Bogota',flag:'🇨🇴',codes:['BOG']},
+  {name:'利馬',sub:'秘魯',tz:'America/Lima',flag:'🇵🇪',codes:['LIM']},
 ];
 
 const WORLD_CITIES=[
-  {name:'東京',country:'日本',tz:'Asia/Tokyo',flag:'🇯🇵'},
-  {name:'首爾',country:'韓國',tz:'Asia/Seoul',flag:'🇰🇷'},
-  {name:'新加坡',country:'新加坡',tz:'Asia/Singapore',flag:'🇸🇬'},
-  {name:'曼谷',country:'泰國',tz:'Asia/Bangkok',flag:'🇹🇭'},
-  {name:'孟買',country:'印度',tz:'Asia/Kolkata',flag:'🇮🇳'},
-  {name:'杜拜',country:'阿聯酋',tz:'Asia/Dubai',flag:'🇦🇪'},
-  {name:'莫斯科',country:'俄羅斯',tz:'Europe/Moscow',flag:'🇷🇺'},
-  {name:'倫敦',country:'英國',tz:'Europe/London',flag:'🇬🇧'},
-  {name:'巴黎',country:'法國',tz:'Europe/Paris',flag:'🇫🇷'},
-  {name:'柏林',country:'德國',tz:'Europe/Berlin',flag:'🇩🇪'},
-  {name:'紐約',country:'美國',tz:'America/New_York',flag:'🇺🇸'},
-  {name:'芝加哥',country:'美國',tz:'America/Chicago',flag:'🇺🇸'},
-  {name:'洛杉磯',country:'美國',tz:'America/Los_Angeles',flag:'🇺🇸'},
-  {name:'雪梨',country:'澳大利亞',tz:'Australia/Sydney',flag:'🇦🇺'},
-  {name:'奧克蘭',country:'紐西蘭',tz:'Pacific/Auckland',flag:'🇳🇿'},
-  {name:'聖保羅',country:'巴西',tz:'America/Sao_Paulo',flag:'🇧🇷'},
+  {name:'東京',sub:'日本',tz:'Asia/Tokyo',flag:'🇯🇵'},
+  {name:'首爾',sub:'韓國',tz:'Asia/Seoul',flag:'🇰🇷'},
+  {name:'新加坡',sub:'新加坡',tz:'Asia/Singapore',flag:'🇸🇬'},
+  {name:'曼谷',sub:'泰國',tz:'Asia/Bangkok',flag:'🇹🇭'},
+  {name:'孟買',sub:'印度',tz:'Asia/Kolkata',flag:'🇮🇳'},
+  {name:'杜拜',sub:'阿聯酋',tz:'Asia/Dubai',flag:'🇦🇪'},
+  {name:'莫斯科',sub:'俄羅斯',tz:'Europe/Moscow',flag:'🇷🇺'},
+  {name:'倫敦',sub:'英國',tz:'Europe/London',flag:'🇬🇧'},
+  {name:'巴黎',sub:'法國',tz:'Europe/Paris',flag:'🇫🇷'},
+  {name:'柏林',sub:'德國',tz:'Europe/Berlin',flag:'🇩🇪'},
+  {name:'紐約',sub:'美國',tz:'America/New_York',flag:'🇺🇸'},
+  {name:'芝加哥',sub:'美國',tz:'America/Chicago',flag:'🇺🇸'},
+  {name:'洛杉磯',sub:'美國',tz:'America/Los_Angeles',flag:'🇺🇸'},
+  {name:'雪梨',sub:'澳大利亞',tz:'Australia/Sydney',flag:'🇦🇺'},
+  {name:'奧克蘭',sub:'紐西蘭',tz:'Pacific/Auckland',flag:'🇳🇿'},
+  {name:'聖保羅',sub:'巴西',tz:'America/Sao_Paulo',flag:'🇧🇷'},
 ];
 
-let mode='forward';
-let selected=CITIES.find(c=>c.name==='倫敦');
+let sel1=PLACES.find(p=>p.name==='倫敦');
+let sel2=PLACES.find(p=>p.name==='倫敦');
 
 function pad(n){return String(Math.max(0,n)).padStart(2,'0')}
 
@@ -340,126 +447,200 @@ function getOffsetMin(tz){
   const [cH,cM]=fmt(tz);
   return(twH*60+twM)-(cH*60+cM);
 }
-
 function getTzTime(tz,twH,twM){
-  const offMin=getOffsetMin(tz);
-  const total=twH*60+twM-offMin;
-  const h=Math.floor(((total%1440)+1440)%1440/60);
-  const m=((total%60)+60)%60;
-  const day=total>=1440?'+1天':total<0?'-1天':'';
-  return{h,m,day};
+  const off=getOffsetMin(tz);
+  const total=twH*60+twM-off;
+  return{h:Math.floor(((total%1440)+1440)%1440/60),m:((total%60)+60)%60,day:total>=1440?'+1天':total<0?'-1天':''};
 }
-
 function checkDST(tz){
-  const jan=new Date(new Date().getFullYear(),0,15);
-  const jul=new Date(new Date().getFullYear(),6,15);
-  const off=d=>new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',hour12:false}).format(d);
-  return off(jan)!==off(jul);
+  const jan=new Date(new Date().getFullYear(),0,15),jul=new Date(new Date().getFullYear(),6,15);
+  const o=d=>new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',hour12:false}).format(d);
+  return o(jan)!==o(jul);
 }
-
 function formatDiff(min){
-  const abs=Math.abs(min),sign=min>=0?'+':'-';
-  const h=Math.floor(abs/60),m=abs%60;
-  return m?`${sign}${h}h${m}m`:`${sign}${h}h`;
+  const abs=Math.abs(min),s=min>=0?'+':'-',h=Math.floor(abs/60),m=abs%60;
+  return m?`${s}${h}h${m}m`:`${s}${h}h`;
 }
 
-function setMode(m){
-  mode=m;
-  document.getElementById('btn-forward').classList.toggle('active',m==='forward');
-  document.getElementById('btn-reverse').classList.toggle('active',m==='reverse');
-  document.getElementById('forwardResult').style.display=m==='forward'?'block':'none';
-  document.getElementById('reverseResult').style.display=m==='reverse'?'block':'none';
-  document.getElementById('timeNote').textContent=m==='forward'?'輸入當地城市時間':'輸入台灣時間';
-  document.getElementById('searchLabel').textContent=m==='forward'?'選擇城市':'選擇要查看的城市';
-  compute();
+// ── Tab switching ──
+function switchTab(tab){
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>{
+    b.classList.toggle('active',['converter','reverse','duration'][i]===tab);
+  });
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+tab).classList.add('active');
+  if(tab==='reverse')computeReverse();
+  if(tab==='duration')computeDuration();
 }
 
-function compute(){
-  const h=Math.min(23,Math.max(0,parseInt(document.getElementById('hourInput').value)||0));
-  const m=Math.min(59,Math.max(0,parseInt(document.getElementById('minInput').value)||0));
+// ── Search ──
+function searchPlaces(q){
+  if(!q.trim())return[];
+  const qu=q.toUpperCase().trim();
+  const ql=q.toLowerCase().trim();
+  return PLACES.filter(p=>
+    p.name.includes(q)||
+    p.sub.toLowerCase().includes(ql)||
+    p.codes.some(c=>c.toUpperCase().includes(qu))
+  ).slice(0,15);
+}
 
-  if(mode==='forward'&&selected){
-    const offMin=getOffsetMin(selected.tz);
-    const total=h*60+m+offMin;
-    const twH=Math.floor(((total%1440)+1440)%1440/60);
-    const twM=((total%60)+60)%60;
-    const dayDiff=total>=1440?'+1天':total<0?'-1天':'';
-    const hasDST=checkDST(selected.tz);
-    document.getElementById('fromLabel').textContent=selected.flag+' '+selected.name;
-    document.getElementById('fromTime').textContent=pad(h)+':'+pad(m);
-    document.getElementById('toTime').textContent=pad(twH)+':'+pad(twM);
-    document.getElementById('dayDiff').textContent=dayDiff;
-    document.getElementById('diffValue').textContent='台灣比'+selected.name+' '+formatDiff(offMin);
-    const dn=document.getElementById('dstNote');
-    if(hasDST){dn.textContent='⚠ '+selected.name+'目前實施夏令時間，時差已自動計算。';dn.style.display='block';document.getElementById('dstPill').style.display='block';}
-    else{dn.style.display='none';document.getElementById('dstPill').style.display='none';}
+function renderDropdown(id, items, onSelect){
+  const dd=document.getElementById(id);
+  if(!items.length){dd.innerHTML='<div class="drop-empty">找不到城市或機場</div>';}
+  else{
+    dd.innerHTML=items.map((p,i)=>`
+      <div class="drop-item" data-i="${i}">
+        <span class="drop-flag">${p.flag}</span>
+        <div style="flex:1">
+          <div class="drop-main">${p.name}</div>
+          <div class="drop-sub">${p.sub}</div>
+        </div>
+        ${p.codes.length?`<span class="drop-code">${p.codes[0]}</span>`:''}
+      </div>`).join('');
+    dd.querySelectorAll('.drop-item').forEach(el=>{
+      el.addEventListener('click',()=>onSelect(items[+el.dataset.i]));
+    });
   }
-
-  if(mode==='reverse'){
-    document.getElementById('twFromTime').textContent=pad(h)+':'+pad(m);
-    if(selected){
-      const{h:rh,m:rm,day}=getTzTime(selected.tz,h,m);
-      const offMin=getOffsetMin(selected.tz);
-      const hasDST=checkDST(selected.tz);
-      document.getElementById('revCityLabel').textContent=selected.flag+' '+selected.name;
-      document.getElementById('revToTime').textContent=pad(rh)+':'+pad(rm);
-      document.getElementById('revDayDiff').textContent=day;
-      document.getElementById('revDiffValue').textContent='台灣比'+selected.name+' '+formatDiff(offMin);
-      const rdn=document.getElementById('revDstNote');
-      if(hasDST){rdn.textContent='⚠ '+selected.name+'目前實施夏令時間，時差已自動計算。';rdn.style.display='block';}
-      else rdn.style.display='none';
-    }
-    const citiesToShow=WORLD_CITIES.filter(c=>!selected||c.name!==selected.name);
-    document.getElementById('worldList').innerHTML=citiesToShow.map(c=>{
-      const{h:ch,m:cm,day}=getTzTime(c.tz,h,m);
-      return`<div class="world-item"><span class="world-item-flag">${c.flag}</span><div class="world-item-info"><div class="world-item-name">${c.name}</div><div class="world-item-diff">台灣 ${formatDiff(getOffsetMin(c.tz))}</div></div><div><div class="world-item-time">${pad(ch)}:${pad(cm)}</div>${day?`<div class="world-item-day">${day}</div>`:''}</div></div>`;
-    }).join('');
-  }
+  dd.style.display='block';
 }
 
-const searchEl=document.getElementById('search');
-const dropdown=document.getElementById('dropdown');
-
-searchEl.addEventListener('input',()=>{
-  const q=searchEl.value.trim();
-  if(!q){dropdown.style.display='none';return;}
-  renderDropdown(CITIES.filter(c=>c.name.includes(q)||c.country.includes(q)));
-});
-searchEl.addEventListener('focus',()=>{
-  const q=searchEl.value.trim();
-  if(q)renderDropdown(CITIES.filter(c=>c.name.includes(q)||c.country.includes(q)));
-});
-document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))dropdown.style.display='none';});
-
-function renderDropdown(items){
-  dropdown.innerHTML=!items.length
-    ?'<div class="drop-empty">找不到城市</div>'
-    :items.slice(0,15).map(c=>`<div class="drop-item" data-name="${c.name}"><span class="drop-flag">${c.flag}</span><div><div class="drop-name">${c.name}</div><div class="drop-country">${c.country}</div></div></div>`).join('');
-  dropdown.querySelectorAll('.drop-item').forEach(el=>{
-    el.addEventListener('click',()=>{
-      const city=CITIES.find(c=>c.name===el.dataset.name);
-      if(city)selectCity(city);
+function setupSearch(inputId, dropId, cardFlagId, cardNameId, cardSubId, dstPillId, onSelect){
+  const inp=document.getElementById(inputId);
+  const dd=document.getElementById(dropId);
+  inp.addEventListener('input',()=>{
+    const res=searchPlaces(inp.value);
+    if(!inp.value.trim()){dd.style.display='none';return;}
+    renderDropdown(dropId,res,p=>{
+      onSelect(p);
+      inp.value=p.name;
+      dd.style.display='none';
+      document.getElementById(cardFlagId).textContent=p.flag;
+      document.getElementById(cardNameId).textContent=p.name;
+      document.getElementById(cardSubId).textContent=p.sub+(p.codes.length?' · '+p.codes[0]:'');
+      const hasDST=checkDST(p.tz);
+      document.getElementById(dstPillId).style.display=hasDST?'block':'none';
     });
   });
-  dropdown.style.display='block';
+  inp.addEventListener('focus',()=>{if(inp.value.trim())renderDropdown(dropId,searchPlaces(inp.value),p=>{onSelect(p);inp.value=p.name;dd.style.display='none';document.getElementById(cardFlagId).textContent=p.flag;document.getElementById(cardNameId).textContent=p.name;document.getElementById(cardSubId).textContent=p.sub+(p.codes.length?' · '+p.codes[0]:'');const hasDST=checkDST(p.tz);document.getElementById(dstPillId).style.display=hasDST?'block':'none';});});
+  document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))dd.style.display='none';});
 }
 
-function selectCity(city){
-  selected=city;
-  searchEl.value=city.name;
-  dropdown.style.display='none';
-  document.getElementById('cityFlag').textContent=city.flag;
-  document.getElementById('cityName').textContent=city.name;
-  document.getElementById('cityCountry').textContent=city.country;
-  compute();
+setupSearch('search1','dropdown1','cityFlag1','cityName1','citySub1','dstPill1',p=>{sel1=p;compute1();});
+setupSearch('search2','dropdown2','cityFlag2','cityName2','citySub2','dstPill2',p=>{sel2=p;computeReverse();});
+
+// ── Compute tab1 ──
+function compute1(){
+  if(!sel1)return;
+  const h=Math.min(23,Math.max(0,parseInt(document.getElementById('h1').value)||0));
+  const m=Math.min(59,Math.max(0,parseInt(document.getElementById('m1').value)||0));
+  const off=getOffsetMin(sel1.tz);
+  const total=h*60+m+off;
+  const twH=Math.floor(((total%1440)+1440)%1440/60);
+  const twM=((total%60)+60)%60;
+  const dayDiff=total>=1440?'+1天':total<0?'-1天':'';
+  const hasDST=checkDST(sel1.tz);
+  document.getElementById('fromLbl1').textContent=sel1.flag+' '+sel1.name;
+  document.getElementById('fromT1').textContent=pad(h)+':'+pad(m);
+  document.getElementById('toT1').textContent=pad(twH)+':'+pad(twM);
+  document.getElementById('dayD1').textContent=dayDiff;
+  document.getElementById('diffV1').textContent='台灣比'+sel1.name+' '+formatDiff(off);
+  const dn=document.getElementById('dstN1');
+  if(hasDST){dn.textContent='⚠ '+sel1.name+'目前實施夏令時間，時差已自動計算。';dn.style.display='block';}
+  else dn.style.display='none';
 }
 
-document.getElementById('hourInput').addEventListener('input',compute);
-document.getElementById('minInput').addEventListener('input',compute);
-document.getElementById('hourInput').addEventListener('blur',function(){this.value=Math.min(23,Math.max(0,parseInt(this.value)||0));compute();});
-document.getElementById('minInput').addEventListener('blur',function(){this.value=Math.min(59,Math.max(0,parseInt(this.value)||0));compute();});
+// ── Compute tab2 ──
+function computeReverse(){
+  const h=Math.min(23,Math.max(0,parseInt(document.getElementById('h2').value)||0));
+  const m=Math.min(59,Math.max(0,parseInt(document.getElementById('m2').value)||0));
+  document.getElementById('twFrom2').textContent=pad(h)+':'+pad(m);
+  if(sel2){
+    const{h:rh,m:rm,day}=getTzTime(sel2.tz,h,m);
+    const off=getOffsetMin(sel2.tz);
+    const hasDST=checkDST(sel2.tz);
+    document.getElementById('revLbl2').textContent=sel2.flag+' '+sel2.name;
+    document.getElementById('revT2').textContent=pad(rh)+':'+pad(rm);
+    document.getElementById('revDay2').textContent=day;
+    document.getElementById('revDiff2').textContent='台灣比'+sel2.name+' '+formatDiff(off);
+    const rd=document.getElementById('revDst2');
+    if(hasDST){rd.textContent='⚠ '+sel2.name+'目前實施夏令時間，時差已自動計算。';rd.style.display='block';}
+    else rd.style.display='none';
+  }
+  const citiesToShow=WORLD_CITIES.filter(c=>!sel2||c.name!==sel2.name);
+  document.getElementById('worldList').innerHTML=citiesToShow.map(c=>{
+    const{h:ch,m:cm,day}=getTzTime(c.tz,h,m);
+    return`<div class="world-item"><span class="world-item-flag">${c.flag}</span><div class="world-item-info"><div class="world-item-name">${c.name}</div><div class="world-item-diff">時差 ${formatDiff(getOffsetMin(c.tz))}</div></div><div><div class="world-item-time">${pad(ch)}:${pad(cm)}</div>${day?`<div class="world-item-day">${day}</div>`:''}</div></div>`;
+  }).join('');
+}
 
-compute();
+// ── Duration calculator ──
+function computeDuration(){
+  const sd=document.getElementById('d-start-date').value;
+  const st=document.getElementById('d-start-time').value;
+  const ed=document.getElementById('d-end-date').value;
+  const et=document.getElementById('d-end-time').value;
+  if(!sd||!st||!ed||!et){
+    document.getElementById('durMain').textContent='—';
+    document.getElementById('durSub').textContent='請輸入開始與結束時間';
+    return;
+  }
+  const start=new Date(sd+'T'+st);
+  const end=new Date(ed+'T'+et);
+  const diffMs=end-start;
+  const diffMin=Math.round(diffMs/60000);
+  const absDiff=Math.abs(diffMin);
+  const neg=diffMin<0;
+  const days=Math.floor(absDiff/1440);
+  const hrs=Math.floor((absDiff%1440)/60);
+  const mins=absDiff%60;
+  let main='';
+  if(days>0)main+=days+'天 ';
+  if(hrs>0)main+=hrs+'小時 ';
+  if(mins>0||(!days&&!hrs))main+=mins+'分鐘';
+  main=main.trim();
+  document.getElementById('durMain').textContent=(neg?'-':'')+main;
+  const subParts=[];
+  if(days>0)subParts.push(`${days}天`);
+  subParts.push(`共 ${Math.floor(absDiff/60)} 小時 ${mins} 分鐘`);
+  subParts.push(`= ${absDiff} 分鐘`);
+  document.getElementById('durSub').textContent=(neg?'⚠ 結束早於開始・':'')+subParts.join(' · ');
+}
+
+function setQuick(type){
+  const now=new Date();
+  const dateStr=now.toISOString().slice(0,10);
+  const timeStr=now.toTimeString().slice(0,5);
+  if(type===1){
+    document.getElementById('d-start-date').value=dateStr;
+    document.getElementById('d-start-time').value=timeStr;
+  } else if(type===2){
+    document.getElementById('d-end-date').value=dateStr;
+    document.getElementById('d-end-time').value=timeStr;
+  } else {
+    ['d-start-date','d-start-time','d-end-date','d-end-time'].forEach(id=>{
+      const el=document.getElementById(id);
+      el.value=el.type==='time'?'00:00':'';
+    });
+  }
+  computeDuration();
+}
+
+// init date inputs to today
+const todayStr=new Date().toISOString().slice(0,10);
+document.getElementById('d-start-date').value=todayStr;
+document.getElementById('d-end-date').value=todayStr;
+['d-start-date','d-start-time','d-end-date','d-end-time'].forEach(id=>document.getElementById(id).addEventListener('change',computeDuration));
+
+// time input listeners
+['h1','m1'].forEach(id=>document.getElementById(id).addEventListener('input',compute1));
+['h2','m2'].forEach(id=>document.getElementById(id).addEventListener('input',computeReverse));
+['h1','m1'].forEach(id=>document.getElementById(id).addEventListener('blur',function(){this.value=Math.min(id==='h1'?23:59,Math.max(0,parseInt(this.value)||0));compute1();}));
+['h2','m2'].forEach(id=>document.getElementById(id).addEventListener('blur',function(){this.value=Math.min(id==='h2'?23:59,Math.max(0,parseInt(this.value)||0));computeReverse();}));
+
+compute1();
+computeReverse();
+computeDuration();
 </script>
 </body>
 </html>
